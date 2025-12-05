@@ -112,5 +112,9 @@ using (var scope = app.Services.CreateScope())
     var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
     dbContext.Database.Migrate();
 }
-
-app.Run();
+using (var scope = app.Services.CreateScope())
+{
+    var DbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    DbContext.Database.Migrate();
+}
+    app.Run();
